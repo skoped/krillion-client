@@ -112,13 +112,13 @@ enum KrillionAPI {
 
     private static func parseSubmit(_ res: HttpResponse) -> SubmitOutcome {
         if res.code == 403 {
-            return SubmitOutcome(blocked: true, rejectionReason: "Krillion blocked this request (rate limit or check). Wait a moment and try again.")
+            return SubmitOutcome(rejectionReason: "Krillion blocked this request (rate limit or check). Wait a moment and try again.", blocked: true)
         }
         guard let obj = res.object else {
             return SubmitOutcome(rejectionReason: "signal lost. try again.")
         }
         guard (200...299).contains(res.code) else {
-            return SubmitOutcome(blocked: res.code == 429, rejectionReason: res.string("error") ?? "signal lost. try again.")
+            return SubmitOutcome(rejectionReason: res.string("error") ?? "signal lost. try again.", blocked: res.code == 429)
         }
         if let c = obj["correction"] as? String, !c.isEmpty {
             return SubmitOutcome(correction: c)
