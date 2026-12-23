@@ -34,6 +34,7 @@ jobs:
 
       - name: Build app (unsigned, device SDK)
         run: |
+          set +e
           xcodebuild \
             -project ios/Krillion.xcodeproj \
             -scheme Krillion \
@@ -43,7 +44,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build > build_xcode.log 2>&1
+          CODE=$?
+          if [ "$CODE" -ne 0 ]; then
+            grep -E "error:|fatal error:|BUILD FAILED" build_xcode.log | sort -u | head -25 | while IFS= read -r line; do
+              echo "::error title=Swift build::${line}"
+            done
+          fi
+          tail -n 30 build_xcode.log
+          exit $CODE
 
       - name: Package krillion.ipa
         run: |
