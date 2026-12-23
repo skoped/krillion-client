@@ -105,7 +105,7 @@ Missed rounds get an empty-answer receipt at completion, which is the same trick
 
 ```
 .github/workflows/android.yml   Builds app-debug.apk and attaches it to the release
-.github/workflows/ios.yml       Builds krillion.ipa on macos-26 (Xcode 26) and attaches it
+.github/workflows/ios.yml       Builds krillion.ipa on a macOS runner (Xcode 26) and attaches it
 android/                        Android app (Kotlin + Jetpack Compose, Material 3 Expressive)
   app/src/main/java/io/krillion/client/
     Api.kt                      Endpoints, models, session/prefs
@@ -152,7 +152,7 @@ The GitHub workflow does the same on `ubuntu-latest`. Pushing to `main` or a `v*
 
 ### iOS
 
-Tools: macOS with Xcode 26+ (iOS 26 SDK). CI uses the `macos-26` runner (default Xcode 26.6).
+Tools: macOS with Xcode 26+ (iOS 26 SDK). CI uses the `macos-latest` macOS runner and selects the newest Xcode 26 installed (Xcode 26.6 with the iOS 26.5 SDK on the current image).
 
 ```bash
 xcodebuild -project ios/Krillion.xcodeproj -scheme Krillion -configuration Release \
@@ -162,7 +162,7 @@ mkdir -p build/Payload && cp -R build/DerivedData/Build/Products/Release-iphoneo
 (cd build && zip -qry krillion.ipa Payload)
 ```
 
-The workflow does this on `macos-26`, packages `Payload/` and attaches `krillion.ipa` to the same release. The result is unsigned; sign it on your device (SideStore/AltStore style) to install.
+The workflow does this on `macos-latest`, packages `Payload/` and attaches `krillion.ipa` to the same release. The result is unsigned; sign it on your device (SideStore/AltStore style) to install.
 
 ## Changing the app icon
 
