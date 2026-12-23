@@ -1,0 +1,80 @@
+name: iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # macOS 26 image ships Xcode 26 with the iOS 26 SDK (needed for Liquid Glass).
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Placeholder app icon (only when icon-1024.png is missing)
+        run: |
+          ICON=ios/Krillion/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          if [ ! -f "$ICON" ]; then python3 scripts/make-icon.py; fi
+          ls -la "$ICON"
+
+      - name: Build app (unsigned, device SDK)
+        run: |
+          xcodebuild \
+            -project ios/Krillion.xcodeproj \
+            -scheme Krillion \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package krillion.ipa
+        run: |
+          APP=$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name "Krillion.app" | head -1)
+          echo "app: $APP"
+          test -d "$APP"
+          rm -rf build/Payload
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          (cd build && zip -qry krillion.ipa Payload)
+          ls -la build/krillion.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krillion-ipa
+          path: build/krillion.ipa
+
+      - name: Attach krillion.ipa to release
+        if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.ref_name }}"
+          case "$TAG" in
+            v*) ;;
+            *) TAG="v1.0.0" ;;
+          esac
+          IPA=build/krillion.ipa
+          NOTES="Krillion Client $TAG - unofficial fan client for krillion.io.
+          app-debug.apk: Android (Kotlin + Jetpack Compose). Debug-signed, installs directly.
+          krillion.ipa: iOS (SwiftUI, Liquid Glass). Unsigned build from source; sign it on your device (SideStore/AltStore style) before installing."
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Krillion Client $TAG" --notes "$NOTES" || true
+          fi
+          for i in $(seq 1 15); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 3
+          done
+          gh release upload "$TAG" "$IPA" --clobber
