@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder icon background. Swap this file (and ic_launcher_foreground.xml) to change the icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#071A2F"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#123A5C"
+        android:fillAlpha="0.75"
+        android:pathData="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+    <path
+        android:fillColor="#4DE3FF"
+        android:fillAlpha="0.16"
+        android:pathData="M54,54m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+</vector>

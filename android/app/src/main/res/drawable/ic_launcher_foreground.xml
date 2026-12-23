@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder krill mark. Swap this vector for the real icon artwork when it is ready. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- tail fan -->
+    <path
+        android:fillColor="#FF7E9A"
+        android:pathData="M43,54 L30,43 L35,54 L30,65 Z" />
+    <!-- body -->
+    <path
+        android:fillColor="#FF9DB0"
+        android:pathData="M42,54 C47,45 60,47 72,52 L76,54 L72,56 C60,61 47,63 42,54 Z" />
+    <!-- belly highlight -->
+    <path
+        android:fillColor="#FFC9BB"
+        android:fillAlpha="0.75"
+        android:pathData="M47,56 C54,60 63,59.5 70,56.5 C63,58 54,58.5 47,56 Z" />
+    <!-- segments -->
+    <path
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M58,48.5 L58,59.5 M52,49.5 L52,58.5 M66,50.5 L66,57.5" />
+    <!-- eye -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M66,50.5 m-2.6,0 a2.6,2.6 0,1 1,5.2 0 a2.6,2.6 0,1 1,-5.2 0" />
+    <path
+        android:fillColor="#071A2F"
+        android:pathData="M67.2,50.5 m-1.3,0 a1.3,1.3 0,1 1,2.6 0 a1.3,1.3 0,1 1,-2.6 0" />
+    <!-- antennae -->
+    <path
+        android:strokeColor="#FFB3C1"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M74,52 C79,46 84,46 86,49 M74,55 C79,58 84,58 87,55" />
+    <!-- bubbles -->
+    <path
+        android:fillColor="#4DE3FF"
+        android:pathData="M40,38 m-2.2,0 a2.2,2.2 0,1 1,4.4 0 a2.2,2.2 0,1 1,-4.4 0" />
+    <path
+        android:fillColor="#4DE3FF"
+        android:fillAlpha="0.7"
+        android:pathData="M33,45 m-1.4,0 a1.4,1.4 0,1 1,2.8 0 a1.4,1.4 0,1 1,-2.8 0" />
+    <path
+        android:fillColor="#4DE3FF"
+        android:fillAlpha="0.5"
+        android:pathData="M46,31 m-1.1,0 a1.1,1.1 0,1 1,2.2 0 a1.1,1.1 0,1 1,-2.2 0" />
+</vector>
