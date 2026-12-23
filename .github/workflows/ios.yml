@@ -13,13 +13,18 @@ permissions:
 
 jobs:
   build:
-    # macOS 26 image ships Xcode 26 with the iOS 26 SDK (needed for Liquid Glass).
-    runs-on: macos-26
+    # macOS runner with Xcode 26 (iOS 26 SDK, needed for Liquid Glass).
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Show Xcode version
-        run: xcodebuild -version
+      - name: Select newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          NEWEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
 
       - name: Placeholder app icon (only when icon-1024.png is missing)
         run: |
